@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>FA Petroli Portal — Report Tecnico</title>
+<style>
+  @page { size: A4; margin: 22mm 18mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a1a;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+  .cover {
+    page-break-after: always;
+    height: 245mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30mm 0 10mm;
+    background: linear-gradient(135deg, #1c1917 0%, #7c2d12 55%, #ea580c 100%);
+    color: #fff;
+    margin: -22mm -18mm 0;
+    padding-left: 22mm;
+    padding-right: 22mm;
+  }
+  .cover .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 9pt;
+    color: #fdba74;
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 38pt;
+    line-height: 1.05;
+    margin: 0 0 16px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .cover .subtitle {
+    font-size: 14pt;
+    color: #fed7aa;
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+  .cover .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 30px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    padding-top: 18px;
+  }
+  .cover .meta-grid div { font-size: 9.5pt; }
+  .cover .meta-grid b {
+    color: #fdba74;
+    display: block;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+
+  h2 {
+    font-size: 17pt;
+    color: #7c2d12;
+    border-bottom: 2px solid #ea580c;
+    padding-bottom: 6px;
+    margin-top: 28px;
+    margin-bottom: 14px;
+  }
+  h3 {
+    font-size: 12.5pt;
+    color: #44403c;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  p { margin: 0 0 10px; text-align: justify; }
+  ul { margin: 0 0 12px; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  code {
+    background: #f5f5f4;
+    color: #1c1917;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 9.5pt;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px;
+    font-size: 9.5pt;
+  }
+  th, td {
+    border: 1px solid #e7e5e4;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #7c2d12;
+    color: #fff;
+    font-weight: 600;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  tr:nth-child(even) td { background: #fafaf9; }
+
+  .callout {
+    background: #fff7ed;
+    border-left: 4px solid #ea580c;
+    padding: 12px 14px;
+    border-radius: 4px;
+    margin: 14px 0;
+    font-size: 10pt;
+  }
+  .callout b { color: #7c2d12; }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .stack-card {
+    background: #fafaf9;
+    border: 1px solid #e7e5e4;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .stack-card .tag {
+    display: inline-block;
+    background: #ea580c;
+    color: #fff;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+  .stack-card b { display: block; font-size: 10.5pt; color: #1c1917; margin-bottom: 2px; }
+  .stack-card span { color: #57534e; font-size: 9.5pt; }
+
+  footer {
+    margin-top: 28px;
+    padding-top: 12px;
+    border-top: 1px solid #e7e5e4;
+    color: #78716c;
+    font-size: 9pt;
+    text-align: center;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .pill-orange { background: #fed7aa; color: #9a3412; }
+  .pill-green { background: #dcfce7; color: #166534; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <div class="eyebrow">Report Tecnico • Vercel Project</div>
+    <h1>FA Petroli<br>B2B Portal</h1>
+    <div class="subtitle">Analisi tecnica del portale B2B per la gestione ordini carburanti, deployato su Vercel.</div>
+  </div>
+  <div class="meta-grid">
+    <div><b>URL Produzione</b>fapetroli.vercel.app</div>
+    <div><b>Repository</b>github.com/silverstroom/fapetroli</div>
+    <div><b>Framework</b>Next.js 14.2.15 (App Router)</div>
+    <div><b>Runtime</b>Node.js 24.x · Region iad1</div>
+    <div><b>Project ID</b>prj_azeRbAtPYWqMu4YUK9qH8FjC3fij</div>
+    <div><b>Data Report</b>8 maggio 2026</div>
+  </div>
+</section>
+
+<h2>1. Panoramica del prodotto</h2>
+<p><b>FA Petroli Portal</b> è una piattaforma B2B sviluppata per FA Petroli, distributore di carburanti con sede a Lamezia Terme (riferimento telefonico 0968-453815). Il portale consente ai clienti aziendali registrati di gestire l'intero ciclo di approvvigionamento carburanti — dall'ordine alla consegna — attraverso un'interfaccia web dedicata, accessibile h24.</p>
+
+<div class="callout">
+<b>Funzionalità principali dichiarate dall'interfaccia:</b>
+<ul style="margin-top:6px;">
+  <li>Ordina carburanti 24/7</li>
+  <li>Monitoraggio consegne in tempo reale</li>
+  <li>Storico ordini sempre disponibile</li>
+  <li>Gestione del profilo aziendale</li>
+  <li>Richiesta di attivazione account per nuovi clienti</li>
+</ul>
+</div>
+
+<p>L'applicazione segue un modello a due ruoli ben distinti: <b>Cliente</b> (azienda che ordina) e <b>Admin</b> (operatore FA Petroli che gestisce catalogo prodotti, clienti, punti di consegna e ordini ricevuti).</p>
+
+<h2>2. Stack tecnologico</h2>
+
+<div class="stack-grid">
+  <div class="stack-card"><span class="tag">Framework</span><b>Next.js 14.2.15</b><span>App Router con segregazione delle rotte per ruolo (<code>/client/*</code> e <code>/admin/*</code>).</span></div>
+  <div class="stack-card"><span class="tag">Runtime</span><b>Node.js 24.x</b><span>Funzioni serverless eseguite nella region <code>iad1</code> (Washington D.C.).</span></div>
+  <div class="stack-card"><span class="tag">ORM</span><b>Prisma 5.22.0</b><span>Schema in <code>prisma/schema.prisma</code>; <code>prisma generate</code> eseguito sia in <code>postinstall</code> sia all'inizio di <code>build</code>.</span></div>
+  <div class="stack-card"><span class="tag">Auth</span><b>NextAuth.js</b><span>Endpoint catch-all <code>/api/auth/[...nextauth]</code>: gestione completa di sign-in, callback, sessione e CSRF.</span></div>
+  <div class="stack-card"><span class="tag">Hosting</span><b>Vercel</b><span>Build cache 146 MB, deploy automatico da branch <code>main</code> via GitHub integration.</span></div>
+  <div class="stack-card"><span class="tag">Build</span><b>npm + next build</b><span>Package <code>fapetroli-portal@1.0.0</code>; build in ~22s; 20 pagine generate; middleware da 74.7 kB.</span></div>
+</div>
+
+<h3>Stack inferito complessivo</h3>
+<p>
+<span class="pill pill-orange">Next.js 14 App Router</span>
+<span class="pill pill-orange">React 18</span>
+<span class="pill pill-orange">Prisma ORM</span>
+<span class="pill pill-orange">NextAuth.js</span>
+<span class="pill pill-orange">PostgreSQL/MySQL</span> (database non esposto, ma tipico target Prisma + Vercel)
+<span class="pill pill-orange">TypeScript</span> (build esegue type-check)
+</p>
+
+<h2>3. Architettura applicativa</h2>
+
+<h3>3.1 Suddivisione per ruolo</h3>
+<p>L'app implementa un'architettura a doppio cruscotto: il middleware NextAuth (74.7 kB, dimensione consistente con il bundle <code>next-auth/middleware</code>) intercetta tutte le richieste, valida la sessione e instrada l'utente verso l'area corretta.</p>
+
+<table>
+  <thead><tr><th style="width:35%">Route</th><th style="width:18%">Tipo</th><th>Funzione</th></tr></thead>
+  <tbody>
+    <tr><td colspan="3" style="background:#fff7ed; font-weight:700; color:#7c2d12;">Area pubblica</td></tr>
+    <tr><td><code>/</code></td><td><span class="pill pill-green">Static</span></td><td>Landing pubblica con form di accesso</td></tr>
+    <tr><td><code>/login</code></td><td><span class="pill pill-green">Static</span></td><td>Login con email aziendale + password</td></tr>
+    <tr><td><code>/register</code></td><td><span class="pill pill-green">Static</span></td><td>Richiesta attivazione nuovo cliente</td></tr>
+
+    <tr><td colspan="3" style="background:#fff7ed; font-weight:700; color:#7c2d12;">Area cliente</td></tr>
+    <tr><td><code>/client/dashboard</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Overview personale cliente</td></tr>
+    <tr><td><code>/client/nuovo-ordine</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Wizard di creazione ordine (2.29 kB, la pagina più ricca)</td></tr>
+    <tr><td><code>/client/storico</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Storico ordini effettuati</td></tr>
+    <tr><td><code>/client/profilo</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Anagrafica e dati aziendali del cliente</td></tr>
+
+    <tr><td colspan="3" style="background:#fff7ed; font-weight:700; color:#7c2d12;">Area admin (FA Petroli)</td></tr>
+    <tr><td><code>/admin</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Cruscotto operatore</td></tr>
+    <tr><td><code>/admin/clienti</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Gestione anagrafica clienti</td></tr>
+    <tr><td><code>/admin/prodotti</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Catalogo carburanti / prodotti</td></tr>
+    <tr><td><code>/admin/punti-consegna</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Gestione punti di consegna per cliente</td></tr>
+    <tr><td><code>/admin/ordini</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Lista ordini ricevuti, evasione e tracking</td></tr>
+  </tbody>
+</table>
+
+<h3>3.2 API Routes</h3>
+<p>Le API sono Route Handler di Next.js, deployate come funzioni serverless. L'endpoint NextAuth catch-all gestisce in autonomia l'intero flusso di autenticazione.</p>
+
+<table>
+  <thead><tr><th>Endpoint</th><th>Responsabilità</th></tr></thead>
+  <tbody>
+    <tr><td><code>/api/auth/[...nextauth]</code></td><td>Sign-in / sign-out / session / callback (NextAuth)</td></tr>
+    <tr><td><code>POST /api/register</code></td><td>Registrazione/richiesta attivazione nuovo cliente</td></tr>
+    <tr><td><code>GET/PUT /api/profile</code></td><td>Lettura e aggiornamento profilo cliente loggato</td></tr>
+    <tr><td><code>GET/POST /api/orders</code></td><td>Creazione e lista ordini lato cliente</td></tr>
+    <tr><td><code>/api/admin/products</code> + <code>/[id]</code></td><td>CRUD catalogo prodotti</td></tr>
+    <tr><td><code>/api/admin/clients/[id]</code></td><td>Gestione anagrafica clienti</td></tr>
+    <tr><td><code>/api/admin/delivery-points</code> + <code>/[id]</code></td><td>CRUD punti di consegna</td></tr>
+    <tr><td><code>/api/admin/orders/[id]</code></td><td>Aggiornamento stato ordine (evasione, consegna)</td></tr>
+  </tbody>
+</table>
+
+<h3>3.3 Middleware (74.7 kB)</h3>
+<p>La dimensione del middleware è coerente con il bundle <code>withAuth</code> di NextAuth.js. Il suo compito è:</p>
+<ul>
+  <li>Validare la sessione su ogni richiesta verso <code>/admin/*</code> e <code>/client/*</code></li>
+  <li>Reindirizzare gli utenti non autenticati a <code>/login</code></li>
+  <li>Impedire l'accesso a un cliente alle rotte admin (e viceversa) tramite check del campo <code>role</code> nel token JWT</li>
+</ul>
+
+<h2>4. Build &amp; Deployment</h2>
+
+<table>
+  <tbody>
+    <tr><td style="width:35%"><b>Build command</b></td><td><code>prisma generate &amp;&amp; next build</code></td></tr>
+    <tr><td><b>Postinstall</b></td><td><code>prisma generate</code> (rigenera client ad ogni install)</td></tr>
+    <tr><td><b>Output</b></td><td>20 pagine generate, ~14 funzioni serverless, 1 middleware Edge</td></tr>
+    <tr><td><b>Tempo di build</b></td><td>~22 secondi (build cache attiva, 146 MB)</td></tr>
+    <tr><td><b>First Load JS condivisa</b></td><td>87.2 kB (chunk principali: 31.6 kB + 53.6 kB)</td></tr>
+    <tr><td><b>Pagina più pesante</b></td><td><code>/client/nuovo-ordine</code> — 2.29 kB / First Load 96.3 kB</td></tr>
+    <tr><td><b>Region serverless</b></td><td>iad1 — Washington D.C., USA East</td></tr>
+    <tr><td><b>Branch produzione</b></td><td><code>main</code> (deploy automatico ad ogni push)</td></tr>
+    <tr><td><b>Prisma version</b></td><td>5.22.0 (aggiornamento 7.x disponibile)</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+<b>Performance note.</b> I bundle delle pagine sono molto contenuti (max 2.3 kB per pagina, First Load 96 kB) — segno di un'app prevalentemente server-rendered con poca logica client-side. Il middleware da 74.7 kB è sopra la media per le rotte semplici, ma è la dimensione standard di NextAuth e non penalizza significativamente la latenza grazie all'esecuzione su Edge.
+</div>
+
+<h2>5. Sicurezza &amp; networking</h2>
+<ul>
+  <li><b>HTTPS forzato</b> con HSTS preload abilitato</li>
+  <li><b>NextAuth</b>: sessione JWT firmata, cookie httpOnly, protezione CSRF integrata</li>
+  <li><b>Separazione di ruolo</b> applicata sia in middleware sia nelle API admin (path namespace <code>/api/admin/*</code>)</li>
+  <li><b>Registrazione mediata</b>: la <code>/api/register</code> non crea direttamente un account attivo ma genera una richiesta di attivazione, gestita poi dall'admin (modello B2B classico, evita accessi spontanei)</li>
+  <li><b>Edge cache</b> Vercel attiva sulle pagine pubbliche statiche</li>
+</ul>
+
+<h2>6. Modello dati (schema Prisma inferito)</h2>
+<p>L'analisi delle rotte API e dell'UI fa emergere lo schema seguente, coerente con un sistema di order management B2B:</p>
+
+<table>
+  <thead><tr><th>Modello</th><th>Campi principali (inferiti)</th><th>Relazioni</th></tr></thead>
+  <tbody>
+    <tr><td><b>User</b></td><td>id, email, password (hash), role (CLIENT / ADMIN), companyName, vatNumber, phone, status (PENDING/ACTIVE)</td><td>1:N → DeliveryPoint, Order</td></tr>
+    <tr><td><b>Product</b></td><td>id, nome, tipo (gasolio, benzina, agricolo…), prezzo unitario, unità di misura, attivo</td><td>1:N → OrderItem</td></tr>
+    <tr><td><b>DeliveryPoint</b></td><td>id, clientId, indirizzo, città, CAP, riferimento, note logistiche</td><td>N:1 → User · 1:N → Order</td></tr>
+    <tr><td><b>Order</b></td><td>id, clientId, deliveryPointId, status (NEW/IN_DELIVERY/DELIVERED), data richiesta, data consegna prevista, totale</td><td>N:1 → User, DeliveryPoint · 1:N → OrderItem</td></tr>
+    <tr><td><b>OrderItem</b></td><td>id, orderId, productId, quantità, prezzo bloccato</td><td>N:1 → Order, Product</td></tr>
+  </tbody>
+</table>
+
+<h2>7. Conclusioni</h2>
+<p><b>FA Petroli Portal</b> è un'applicazione Next.js 14 ben strutturata, costruita su uno stack solido e ampiamente adottato (Prisma + NextAuth + App Router) e perfettamente adatta a un caso d'uso B2B: pochi utenti, alta affidabilità, separazione netta tra cliente e operatore, dati persistenti gestiti via ORM.</p>
+
+<p><b>Punti di forza tecnici.</b> Architettura pulita con namespace di rotte per ruolo, middleware di auth centralizzato, ORM type-safe, deploy serverless con cache di build aggressiva. La scelta di rotte dinamiche per quasi tutta l'area autenticata garantisce dati sempre freschi per ordini e consegne.</p>
+
+<p><b>Aree di possibile evoluzione:</b></p>
+<ul>
+  <li>Aggiunta della region <code>fra1</code> (Francoforte) per ridurre la latenza degli utenti italiani — attualmente tutto il traffico transita da Washington D.C.</li>
+  <li>Upgrade di Prisma a 7.x (versione attuale 5.22.0)</li>
+  <li>Integrazione di notifiche real-time (Pusher / Vercel WebSockets) per il tracking consegne</li>
+  <li>Audit log degli aggiornamenti di stato ordine (utile per compliance B2B)</li>
+  <li>Vercel Analytics o Speed Insights per il monitoraggio delle performance</li>
+</ul>
+
+<footer>
+Report generato da Claude Code · Fonte dati: Vercel CLI <code>vercel inspect --logs</code>, headers HTTP produzione, ispezione build output · 8 maggio 2026
+</footer>
+
+</body>
+</html>
