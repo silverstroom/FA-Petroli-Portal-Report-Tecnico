@@ -46,6 +46,18 @@
     max-width: 520px;
     margin-bottom: 40px;
   }
+  .cover .version-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(253, 186, 116, 0.4);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 9pt;
+    color: #fdba74;
+    margin-bottom: 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
   .cover .meta-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -120,6 +132,16 @@
   }
   .callout b { color: #7c2d12; }
 
+  .callout-new {
+    background: #ecfeff;
+    border-left: 4px solid #0891b2;
+    padding: 12px 14px;
+    border-radius: 4px;
+    margin: 14px 0;
+    font-size: 10pt;
+  }
+  .callout-new b { color: #155e75; }
+
   .stack-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -142,6 +164,9 @@
     padding: 2px 7px;
     border-radius: 3px;
     margin-bottom: 5px;
+  }
+  .stack-card .tag-new {
+    background: #0891b2;
   }
   .stack-card b { display: block; font-size: 10.5pt; color: #1c1917; margin-bottom: 2px; }
   .stack-card span { color: #57534e; font-size: 9.5pt; }
@@ -167,6 +192,23 @@
   .pill-green { background: #dcfce7; color: #166534; }
   .pill-amber { background: #fef3c7; color: #92400e; }
   .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-cyan { background: #cffafe; color: #155e75; }
+  .pill-new { background: #ecfeff; color: #0e7490; border: 1px dashed #0891b2; }
+
+  .changelog {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+  .changelog h4 {
+    margin: 0 0 8px;
+    color: #7c2d12;
+    font-size: 11pt;
+  }
+  .changelog ul { margin: 0; padding-left: 18px; }
+  .changelog li { font-size: 9.5pt; margin-bottom: 3px; }
 </style>
 </head>
 <body>
@@ -175,7 +217,8 @@
   <div>
     <div class="eyebrow">Report Tecnico • Vercel Project</div>
     <h1>FA Petroli<br>B2B Portal</h1>
-    <div class="subtitle">Analisi tecnica del portale B2B per la gestione ordini carburanti, deployato su Vercel.</div>
+    <div class="subtitle">Analisi tecnica del portale B2B per la gestione di richieste e ordini carburanti, listino prezzi giornaliero e relazione cliente, deployato su Vercel.</div>
+    <div class="version-badge">v2.0 · Edizione aggiornata · 11 maggio 2026</div>
   </div>
   <div class="meta-grid">
     <div><b>URL Produzione</b>fapetroli.vercel.app</div>
@@ -183,159 +226,289 @@
     <div><b>Framework</b>Next.js 14.2.15 (App Router)</div>
     <div><b>Runtime</b>Node.js 24.x · Region iad1</div>
     <div><b>Project ID</b>prj_azeRbAtPYWqMu4YUK9qH8FjC3fij</div>
-    <div><b>Data Report</b>8 maggio 2026</div>
+    <div><b>Data Report</b>11 maggio 2026</div>
+    <div><b>UI System</b>Tailwind 3 + shadcn/ui + lucide-react</div>
+    <div><b>Deploy</b>Auto da push su <code>main</code> (GitHub)</div>
   </div>
 </section>
 
+<div class="callout-new">
+<b>Cosa è nuovo in questa versione.</b> Il portale ha ricevuto un'evoluzione importante: il flusso ordini è stato riconcettualizzato come "richiesta di prezzo + accettazione", è stato introdotto un <b>listino prezzi giornaliero</b> con calcolo automatico del totale stimato, sono state aggiunte funzionalità di <b>contatto multi-canale</b> (email, WhatsApp, telefono) lato admin e di <b>annullamento autonomo</b> lato cliente. L'interfaccia è stata ridisegnata adottando lo stack <b>Tailwind + shadcn/ui + lucide-react</b>, mantenendo l'identità brand di FA Petroli (blu navy + arancio).
+</div>
+
 <h2>1. Panoramica del prodotto</h2>
-<p><b>FA Petroli Portal</b> è una piattaforma B2B sviluppata per FA Petroli, distributore di carburanti con sede a Lamezia Terme (riferimento telefonico 0968-453815). Il portale consente ai clienti aziendali registrati di gestire l'intero ciclo di approvvigionamento carburanti — dall'ordine alla consegna — attraverso un'interfaccia web dedicata, accessibile h24.</p>
+<p><b>FA Petroli Portal</b> è una piattaforma B2B sviluppata per FA Petroli srl, distributore di carburanti con sede a Lamezia Terme (riferimento telefonico 0968-453815). Il portale consente ai clienti aziendali registrati di gestire l'intero ciclo di approvvigionamento — dalla richiesta di prezzo alla consegna — attraverso un'interfaccia web dedicata, accessibile h24.</p>
 
 <div class="callout">
-<b>Funzionalità principali dichiarate dall'interfaccia:</b>
+<b>Funzionalità chiave del portale (v2.0):</b>
 <ul style="margin-top:6px;">
-  <li>Ordina carburanti 24/7</li>
-  <li>Monitoraggio consegne in tempo reale</li>
-  <li>Storico ordini sempre disponibile</li>
-  <li>Gestione del profilo aziendale</li>
-  <li>Richiesta di attivazione account per nuovi clienti</li>
+  <li><b>Listino prezzi giornaliero</b>: l'admin aggiorna ogni giorno i prezzi €/L per ciascun prodotto; i clienti consultano il listino in tempo reale</li>
+  <li><b>Invio richiesta con totale stimato automatico</b>: quantità × prezzo del giorno = stima totale calcolata sul momento</li>
+  <li><b>Gestione richieste end-to-end</b>: stati WAITING → PROCESSING → DELIVERED, con possibilità di annullamento dal cliente fino all'evasione</li>
+  <li><b>Contatto multi-canale dall'admin</b>: pulsanti WhatsApp, email e chiamata diretta sull'ordine, con modelli messaggio modificabili</li>
+  <li><b>Onboarding mediato</b>: registrazione cliente con approvazione admin entro 24h</li>
+  <li><b>Profilo & sicurezza self-service</b>: cliente gestisce dati aziendali, anagrafica e cambio password</li>
 </ul>
 </div>
 
-<p>L'applicazione segue un modello a due ruoli ben distinti: <b>Cliente</b> (azienda che ordina) e <b>Admin</b> (operatore FA Petroli che gestisce catalogo prodotti, clienti, punti di consegna e ordini ricevuti).</p>
+<p>L'applicazione mantiene un modello a due ruoli ben distinti: <b>Cliente</b> (azienda che invia richieste/ordini) e <b>Admin</b> (operatore FA Petroli che gestisce il listino, il catalogo prodotti, i clienti, i punti di consegna e le richieste in arrivo).</p>
 
 <h2>2. Stack tecnologico</h2>
 
 <div class="stack-grid">
-  <div class="stack-card"><span class="tag">Framework</span><b>Next.js 14.2.15</b><span>App Router con segregazione delle rotte per ruolo (<code>/client/*</code> e <code>/admin/*</code>).</span></div>
+  <div class="stack-card"><span class="tag">Framework</span><b>Next.js 14.2.15</b><span>App Router con segregazione delle rotte per ruolo (<code>/client/*</code> e <code>/admin/*</code>) e <code>loading.tsx</code> per skeleton istantaneo.</span></div>
   <div class="stack-card"><span class="tag">Runtime</span><b>Node.js 24.x</b><span>Funzioni serverless eseguite nella region <code>iad1</code> (Washington D.C.).</span></div>
-  <div class="stack-card"><span class="tag">ORM</span><b>Prisma 5.22.0</b><span>Schema in <code>prisma/schema.prisma</code>; <code>prisma generate</code> eseguito sia in <code>postinstall</code> sia all'inizio di <code>build</code>.</span></div>
-  <div class="stack-card"><span class="tag">Auth</span><b>NextAuth.js</b><span>Endpoint catch-all <code>/api/auth/[...nextauth]</code>: gestione completa di sign-in, callback, sessione e CSRF.</span></div>
-  <div class="stack-card"><span class="tag">Hosting</span><b>Vercel</b><span>Build cache 146 MB, deploy automatico da branch <code>main</code> via GitHub integration.</span></div>
-  <div class="stack-card"><span class="tag">Build</span><b>npm + next build</b><span>Package <code>fapetroli-portal@1.0.0</code>; build in ~22s; 20 pagine generate; middleware da 74.7 kB.</span></div>
+  <div class="stack-card"><span class="tag">ORM</span><b>Prisma 5.22.0</b><span>Schema in <code>prisma/schema.prisma</code>; deploy effettua <code>prisma db push --skip-generate --accept-data-loss</code> seguito da <code>prisma generate</code> per allineare il DB.</span></div>
+  <div class="stack-card"><span class="tag">Auth</span><b>NextAuth v5 beta</b><span>Credenziali email + password, sessione JWT, callback custom per ruolo/companyId. Endpoint catch-all <code>/api/auth/[...nextauth]</code>.</span></div>
+  <div class="stack-card"><span class="tag tag-new">UI</span><b>Tailwind 3 + shadcn/ui</b><span>Design tokens HSL mappati ai colori brand (blu navy primary, arancio accent). Preflight disabilitato per coesistere col CSS vanilla legacy.</span></div>
+  <div class="stack-card"><span class="tag tag-new">Icons</span><b>lucide-react</b><span>Icone vettoriali professionali in tutte le pagine ridisegnate (LayoutDashboard, Wallet, Send, Fuel, Package, ecc.) — sostituiti gli emoji.</span></div>
+  <div class="stack-card"><span class="tag">Hosting</span><b>Vercel</b><span>Deploy automatico da branch <code>main</code> via GitHub integration. Build cache attiva.</span></div>
+  <div class="stack-card"><span class="tag tag-new">Animations</span><b>framer-motion</b><span>Installato per supportare componenti shadcn estesi (TracingBeam, transizioni). Utilizzato nei BorderBeam delle card di login.</span></div>
 </div>
 
 <h3>Stack inferito complessivo</h3>
 <p>
 <span class="pill pill-orange">Next.js 14 App Router</span>
 <span class="pill pill-orange">React 18</span>
-<span class="pill pill-orange">Prisma ORM</span>
-<span class="pill pill-orange">NextAuth.js</span>
-<span class="pill pill-orange">PostgreSQL/MySQL</span> (database non esposto, ma tipico target Prisma + Vercel)
-<span class="pill pill-orange">TypeScript</span> (build esegue type-check)
+<span class="pill pill-orange">TypeScript 5</span>
+<span class="pill pill-orange">Prisma 5</span>
+<span class="pill pill-orange">NextAuth v5 beta</span>
+<span class="pill pill-orange">PostgreSQL (Vercel Postgres)</span>
+<span class="pill pill-cyan">Tailwind 3</span>
+<span class="pill pill-cyan">shadcn/ui</span>
+<span class="pill pill-cyan">lucide-react</span>
+<span class="pill pill-cyan">Radix UI</span>
+<span class="pill pill-cyan">framer-motion</span>
+<span class="pill pill-cyan">class-variance-authority</span>
+<span class="pill pill-cyan">zod</span>
+<span class="pill pill-cyan">bcryptjs</span>
 </p>
 
 <h2>3. Architettura applicativa</h2>
 
 <h3>3.1 Suddivisione per ruolo</h3>
-<p>L'app implementa un'architettura a doppio cruscotto: il middleware NextAuth (74.7 kB, dimensione consistente con il bundle <code>next-auth/middleware</code>) intercetta tutte le richieste, valida la sessione e instrada l'utente verso l'area corretta.</p>
+<p>L'app implementa un'architettura a doppio cruscotto. Il middleware NextAuth intercetta tutte le richieste, valida la sessione JWT e instrada l'utente verso l'area corretta. Le rotte sono dynamic in tutta l'area autenticata (necessario per dati real-time su richieste, listino, contatori); il Router Cache di Next 14 è abilitato per permettere transizioni back/forward veloci.</p>
 
 <table>
-  <thead><tr><th style="width:35%">Route</th><th style="width:18%">Tipo</th><th>Funzione</th></tr></thead>
+  <thead><tr><th style="width:38%">Route</th><th style="width:18%">Tipo</th><th>Funzione</th></tr></thead>
   <tbody>
     <tr><td colspan="3" style="background:#fff7ed; font-weight:700; color:#7c2d12;">Area pubblica</td></tr>
-    <tr><td><code>/</code></td><td><span class="pill pill-green">Static</span></td><td>Landing pubblica con form di accesso</td></tr>
-    <tr><td><code>/login</code></td><td><span class="pill pill-green">Static</span></td><td>Login con email aziendale + password</td></tr>
-    <tr><td><code>/register</code></td><td><span class="pill pill-green">Static</span></td><td>Richiesta attivazione nuovo cliente</td></tr>
+    <tr><td><code>/</code></td><td><span class="pill pill-green">Static + redirect</span></td><td>Redirect a <code>/login</code> o dashboard di ruolo</td></tr>
+    <tr><td><code>/login</code></td><td><span class="pill pill-green">Static</span></td><td>Login con email aziendale + password, layout split a 2 colonne, BorderBeam animato</td></tr>
+    <tr><td><code>/register</code></td><td><span class="pill pill-green">Static</span></td><td>Richiesta attivazione: nome, cognome, telefono <i>obbligatorio</i>, ragione sociale, P.IVA</td></tr>
 
     <tr><td colspan="3" style="background:#fff7ed; font-weight:700; color:#7c2d12;">Area cliente</td></tr>
-    <tr><td><code>/client/dashboard</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Overview personale cliente</td></tr>
-    <tr><td><code>/client/nuovo-ordine</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Wizard di creazione ordine (2.29 kB, la pagina più ricca)</td></tr>
-    <tr><td><code>/client/storico</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Storico ordini effettuati</td></tr>
-    <tr><td><code>/client/profilo</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Anagrafica e dati aziendali del cliente</td></tr>
+    <tr><td><code>/client/dashboard</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Overview con KPI mensili/annuali, CTA listino, ultime 5 richieste</td></tr>
+    <tr><td><code>/client/listino</code> <span class="pill pill-new">NEW</span></td><td><span class="pill pill-amber">Dynamic</span></td><td>Listino prezzi del giorno con esempi 1.000 L e 5.000 L</td></tr>
+    <tr><td><code>/client/nuovo-ordine</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Wizard "Invia richiesta" con calcolo totale stimato in tempo reale dal listino del giorno</td></tr>
+    <tr><td><code>/client/storico</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>"Le mie richieste" — storico filtrabile, pulsante annulla su WAITING/PROCESSING</td></tr>
+    <tr><td><code>/client/profilo</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>"Profilo & impostazioni": dati aziendali, anagrafica nome/cognome, cambio password self-service</td></tr>
 
     <tr><td colspan="3" style="background:#fff7ed; font-weight:700; color:#7c2d12;">Area admin (FA Petroli)</td></tr>
-    <tr><td><code>/admin</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Cruscotto operatore</td></tr>
-    <tr><td><code>/admin/clienti</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Gestione anagrafica clienti</td></tr>
+    <tr><td><code>/admin</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Dashboard con 5 KPI, sezione evidenziata "Nuove richieste da gestire"</td></tr>
+    <tr><td><code>/admin/clienti</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Gestione anagrafica clienti, approvazione PENDING → ACTIVE</td></tr>
+    <tr><td><code>/admin/ordini</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Tutte le richieste/ordini + modale contatto multi-canale (WhatsApp/email/tel)</td></tr>
+    <tr><td><code>/admin/listino</code> <span class="pill pill-new">NEW</span></td><td><span class="pill pill-amber">Dynamic</span></td><td>Inserimento prezzi €/L per ciascun prodotto, selettore data, storico 14 giorni</td></tr>
     <tr><td><code>/admin/prodotti</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Catalogo carburanti / prodotti</td></tr>
     <tr><td><code>/admin/punti-consegna</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Gestione punti di consegna per cliente</td></tr>
-    <tr><td><code>/admin/ordini</code></td><td><span class="pill pill-amber">Dynamic</span></td><td>Lista ordini ricevuti, evasione e tracking</td></tr>
   </tbody>
 </table>
 
 <h3>3.2 API Routes</h3>
-<p>Le API sono Route Handler di Next.js, deployate come funzioni serverless. L'endpoint NextAuth catch-all gestisce in autonomia l'intero flusso di autenticazione.</p>
+<p>Le API sono Route Handler di Next.js, deployate come funzioni serverless. Sono protette dal check di ruolo letto dalla sessione e validano gli input con <code>zod</code>.</p>
 
 <table>
-  <thead><tr><th>Endpoint</th><th>Responsabilità</th></tr></thead>
+  <thead><tr><th>Endpoint</th><th>Metodi</th><th>Responsabilità</th></tr></thead>
   <tbody>
-    <tr><td><code>/api/auth/[...nextauth]</code></td><td>Sign-in / sign-out / session / callback (NextAuth)</td></tr>
-    <tr><td><code>POST /api/register</code></td><td>Registrazione/richiesta attivazione nuovo cliente</td></tr>
-    <tr><td><code>GET/PUT /api/profile</code></td><td>Lettura e aggiornamento profilo cliente loggato</td></tr>
-    <tr><td><code>GET/POST /api/orders</code></td><td>Creazione e lista ordini lato cliente</td></tr>
-    <tr><td><code>/api/admin/products</code> + <code>/[id]</code></td><td>CRUD catalogo prodotti</td></tr>
-    <tr><td><code>/api/admin/clients/[id]</code></td><td>Gestione anagrafica clienti</td></tr>
-    <tr><td><code>/api/admin/delivery-points</code> + <code>/[id]</code></td><td>CRUD punti di consegna</td></tr>
-    <tr><td><code>/api/admin/orders/[id]</code></td><td>Aggiornamento stato ordine (evasione, consegna)</td></tr>
+    <tr><td><code>/api/auth/[...nextauth]</code></td><td>GET/POST</td><td>Sign-in / sign-out / session / callback (NextAuth)</td></tr>
+    <tr><td><code>/api/register</code></td><td>POST</td><td>Registrazione/richiesta attivazione nuovo cliente (creazione User+Company in transazione)</td></tr>
+    <tr><td><code>/api/profile</code></td><td>PATCH</td><td>Aggiornamento profilo (type=profile) o password (type=password) del cliente loggato</td></tr>
+    <tr><td><code>/api/orders</code></td><td>GET/POST</td><td>Lista e creazione richieste. Su POST: snapshot di <code>unitPrice</code> e <code>totalAmount</code> dal listino del giorno</td></tr>
+    <tr><td><code>/api/orders/[id]</code> <span class="pill pill-new">NEW</span></td><td>PATCH</td><td>Annullamento richiesta da parte del cliente proprietario (action=cancel)</td></tr>
+    <tr><td><code>/api/daily-prices</code> <span class="pill pill-new">NEW</span></td><td>GET</td><td>Lettura del listino del giorno per il cliente (fallback al listino più recente disponibile)</td></tr>
+    <tr><td><code>/api/admin/daily-prices</code> <span class="pill pill-new">NEW</span></td><td>GET/POST</td><td>Lettura listino per data, upsert massivo dei prezzi del giorno (admin only)</td></tr>
+    <tr><td><code>/api/admin/products</code> + <code>/[id]</code></td><td>GET/POST/PATCH/DELETE</td><td>CRUD catalogo prodotti</td></tr>
+    <tr><td><code>/api/admin/clients/[id]</code></td><td>PATCH</td><td>Aggiornamento stato cliente (approvazione/sospensione)</td></tr>
+    <tr><td><code>/api/admin/delivery-points</code> + <code>/[id]</code></td><td>GET/POST/PATCH/DELETE</td><td>CRUD punti di consegna</td></tr>
+    <tr><td><code>/api/admin/orders/[id]</code></td><td>PATCH</td><td>Aggiornamento stato richiesta (WAITING → PROCESSING → DELIVERED / CANCELLED)</td></tr>
   </tbody>
 </table>
 
-<h3>3.3 Middleware (74.7 kB)</h3>
-<p>La dimensione del middleware è coerente con il bundle <code>withAuth</code> di NextAuth.js. Il suo compito è:</p>
+<h3>3.3 Middleware &amp; sicurezza accesso</h3>
+<p>Il middleware NextAuth (<code>src/middleware.ts</code>) valida la sessione su ogni richiesta verso <code>/admin/*</code> e <code>/client/*</code> e si occupa di:</p>
 <ul>
-  <li>Validare la sessione su ogni richiesta verso <code>/admin/*</code> e <code>/client/*</code></li>
   <li>Reindirizzare gli utenti non autenticati a <code>/login</code></li>
   <li>Impedire l'accesso a un cliente alle rotte admin (e viceversa) tramite check del campo <code>role</code> nel token JWT</li>
+  <li>Reindirizzare gli utenti loggati che colpiscono <code>/login</code> o <code>/register</code> verso la dashboard appropriata</li>
+  <li>Escludere dalla matching le API NextAuth, i file statici e gli asset (matcher: <code>/((?!api|_next/static|_next/image|favicon.ico|.*\..*).*)</code>)</li>
 </ul>
 
 <h2>4. Build &amp; Deployment</h2>
 
 <table>
   <tbody>
-    <tr><td style="width:35%"><b>Build command</b></td><td><code>prisma generate &amp;&amp; next build</code></td></tr>
+    <tr><td style="width:35%"><b>Build command</b></td><td><code>prisma db push --skip-generate --accept-data-loss &amp;&amp; prisma generate &amp;&amp; next build</code></td></tr>
     <tr><td><b>Postinstall</b></td><td><code>prisma generate</code> (rigenera client ad ogni install)</td></tr>
-    <tr><td><b>Output</b></td><td>20 pagine generate, ~14 funzioni serverless, 1 middleware Edge</td></tr>
-    <tr><td><b>Tempo di build</b></td><td>~22 secondi (build cache attiva, 146 MB)</td></tr>
-    <tr><td><b>First Load JS condivisa</b></td><td>87.2 kB (chunk principali: 31.6 kB + 53.6 kB)</td></tr>
-    <tr><td><b>Pagina più pesante</b></td><td><code>/client/nuovo-ordine</code> — 2.29 kB / First Load 96.3 kB</td></tr>
+    <tr><td><b>Strategia schema DB</b></td><td>Schema-first via <code>db push</code> (no migration history). Le modifiche sono additive (campi nullable + nuove tabelle), quindi <code>--accept-data-loss</code> non è mai esercitato.</td></tr>
     <tr><td><b>Region serverless</b></td><td>iad1 — Washington D.C., USA East</td></tr>
-    <tr><td><b>Branch produzione</b></td><td><code>main</code> (deploy automatico ad ogni push)</td></tr>
-    <tr><td><b>Prisma version</b></td><td>5.22.0 (aggiornamento 7.x disponibile)</td></tr>
+    <tr><td><b>Branch produzione</b></td><td><code>main</code> (deploy automatico ad ogni push su <code>silverstroom/fapetroli</code>)</td></tr>
+    <tr><td><b>Preview branch</b></td><td>Ogni branch non-main genera un preview URL dedicato</td></tr>
+    <tr><td><b>Pagina più ricca</b></td><td><code>/client/nuovo-ordine</code> — wizard con calcolo totale in tempo reale</td></tr>
+    <tr><td><b>Prisma version</b></td><td>5.22.0</td></tr>
+    <tr><td><b>Variabili d'ambiente</b></td><td>POSTGRES_PRISMA_URL, POSTGRES_URL_NON_POOLING, NEXTAUTH_SECRET, NEXTAUTH_URL (auto-popolate da Vercel Postgres integration)</td></tr>
   </tbody>
 </table>
 
 <div class="callout">
-<b>Performance note.</b> I bundle delle pagine sono molto contenuti (max 2.3 kB per pagina, First Load 96 kB) — segno di un'app prevalentemente server-rendered con poca logica client-side. Il middleware da 74.7 kB è sopra la media per le rotte semplici, ma è la dimensione standard di NextAuth e non penalizza significativamente la latenza grazie all'esecuzione su Edge.
+<b>Performance note.</b> Sono state introdotte ottimizzazioni mirate: rimosso il <code>setTimeout(600ms)</code> artificiale post-login (−600ms percepiti), aggiunti <code>loading.tsx</code> con skeleton animato per le rotte <code>/admin</code> e <code>/client</code> (feedback istantaneo durante il fetching server), rimossi i marker <code>force-dynamic</code> ridondanti per riabilitare il Router Cache del browser (back/forward più veloce). Inoltre la build attiva il pruning automatico di Tailwind (preflight off) per non aumentare il bundle CSS.
 </div>
 
-<h2>5. Sicurezza &amp; networking</h2>
-<ul>
-  <li><b>HTTPS forzato</b> con HSTS preload abilitato</li>
-  <li><b>NextAuth</b>: sessione JWT firmata, cookie httpOnly, protezione CSRF integrata</li>
-  <li><b>Separazione di ruolo</b> applicata sia in middleware sia nelle API admin (path namespace <code>/api/admin/*</code>)</li>
-  <li><b>Registrazione mediata</b>: la <code>/api/register</code> non crea direttamente un account attivo ma genera una richiesta di attivazione, gestita poi dall'admin (modello B2B classico, evita accessi spontanei)</li>
-  <li><b>Edge cache</b> Vercel attiva sulle pagine pubbliche statiche</li>
-</ul>
+<h2>5. UI System &amp; Design</h2>
 
-<h2>6. Modello dati (schema Prisma inferito)</h2>
-<p>L'analisi delle rotte API e dell'UI fa emergere lo schema seguente, coerente con un sistema di order management B2B:</p>
+<p>La v2.0 introduce un design system moderno basato su <b>shadcn/ui</b> integrato come Tailwind layer, mantenendo i colori brand FA Petroli (blu navy <code>#0F1E37</code> + arancio <code>#F07E10</code>).</p>
 
+<h3>5.1 Componenti UI condivisi</h3>
 <table>
-  <thead><tr><th>Modello</th><th>Campi principali (inferiti)</th><th>Relazioni</th></tr></thead>
+  <thead><tr><th style="width:25%">Componente</th><th style="width:30%">Posizione</th><th>Note</th></tr></thead>
   <tbody>
-    <tr><td><b>User</b></td><td>id, email, password (hash), role (CLIENT / ADMIN), companyName, vatNumber, phone, status (PENDING/ACTIVE)</td><td>1:N → DeliveryPoint, Order</td></tr>
-    <tr><td><b>Product</b></td><td>id, nome, tipo (gasolio, benzina, agricolo…), prezzo unitario, unità di misura, attivo</td><td>1:N → OrderItem</td></tr>
-    <tr><td><b>DeliveryPoint</b></td><td>id, clientId, indirizzo, città, CAP, riferimento, note logistiche</td><td>N:1 → User · 1:N → Order</td></tr>
-    <tr><td><b>Order</b></td><td>id, clientId, deliveryPointId, status (NEW/IN_DELIVERY/DELIVERED), data richiesta, data consegna prevista, totale</td><td>N:1 → User, DeliveryPoint · 1:N → OrderItem</td></tr>
-    <tr><td><b>OrderItem</b></td><td>id, orderId, productId, quantità, prezzo bloccato</td><td>N:1 → Order, Product</td></tr>
+    <tr><td><b>Button</b></td><td><code>components/ui/button.tsx</code></td><td>Variants: default (blu), accent (arancio), outline, ghost, link, destructive. Sizes: sm, default, lg, icon.</td></tr>
+    <tr><td><b>Card</b></td><td><code>components/ui/card.tsx</code></td><td>Card / Header / Title / Description / Content / Footer — radius 12px, shadow soft.</td></tr>
+    <tr><td><b>Input</b></td><td><code>components/ui/input.tsx</code></td><td>Focus ring arancio brand, h-11, transizioni colori.</td></tr>
+    <tr><td><b>Label</b></td><td><code>components/ui/label.tsx</code></td><td>Uppercase tracking-wide su Radix Label primitive.</td></tr>
+    <tr><td><b>Badge</b></td><td><code>components/ui/badge.tsx</code></td><td>Variants: default, secondary, accent, success, warning, destructive, outline.</td></tr>
+    <tr><td><b>Tabs</b></td><td><code>components/ui/tabs.tsx</code></td><td>Su Radix Tabs primitive, ready per future sezioni a tab.</td></tr>
+    <tr><td><b>BorderBeam</b></td><td><code>components/ui/border-beam.tsx</code></td><td>Animazione effetto laser per card highlight (usato su login).</td></tr>
+    <tr><td><b>PageSkeleton</b></td><td><code>components/PageSkeleton.tsx</code></td><td>Skeleton con shimmer per stato loading.</td></tr>
   </tbody>
 </table>
 
-<h2>7. Conclusioni</h2>
-<p><b>FA Petroli Portal</b> è un'applicazione Next.js 14 ben strutturata, costruita su uno stack solido e ampiamente adottato (Prisma + NextAuth + App Router) e perfettamente adatta a un caso d'uso B2B: pochi utenti, alta affidabilità, separazione netta tra cliente e operatore, dati persistenti gestiti via ORM.</p>
-
-<p><b>Punti di forza tecnici.</b> Architettura pulita con namespace di rotte per ruolo, middleware di auth centralizzato, ORM type-safe, deploy serverless con cache di build aggressiva. La scelta di rotte dinamiche per quasi tutta l'area autenticata garantisce dati sempre freschi per ordini e consegne.</p>
-
-<p><b>Aree di possibile evoluzione:</b></p>
+<h3>5.2 Pagine ridisegnate (v2.0)</h3>
 <ul>
-  <li>Aggiunta della region <code>fra1</code> (Francoforte) per ridurre la latenza degli utenti italiani — attualmente tutto il traffico transita da Washington D.C.</li>
-  <li>Upgrade di Prisma a 7.x (versione attuale 5.22.0)</li>
-  <li>Integrazione di notifiche real-time (Pusher / Vercel WebSockets) per il tracking consegne</li>
-  <li>Audit log degli aggiornamenti di stato ordine (utile per compliance B2B)</li>
-  <li>Vercel Analytics o Speed Insights per il monitoraggio delle performance</li>
+  <li><b>/login</b> + <b>/register</b> — layout split a due colonne, branding curato, BorderBeam animato</li>
+  <li><b>/client/dashboard</b> — KPI in Card con icone Lucide in tile colorate, CTA listino su gradient blu navy</li>
+  <li><b>/client/listino</b> — card prodotto con prezzo grande + esempi 1k/5k L</li>
+  <li><b>/admin</b> — 5 KPI cards con toni semantici, card evidenziata per nuove richieste</li>
+  <li><b>Sidebar (admin + cliente)</b> — icone lucide-react (LayoutDashboard, Users, Package, Wallet, Fuel, MapPin, Send, FileText, Settings)</li>
+</ul>
+
+<h3>5.3 Pagine ancora in stile CSS vanilla legacy</h3>
+<p>Le seguenti pagine usano ancora il CSS originale e sono candidate al refactor successivo: <code>/admin/ordini</code>, <code>/admin/listino</code>, <code>/admin/clienti</code>, <code>/admin/prodotti</code>, <code>/admin/punti-consegna</code>, <code>/client/storico</code>, <code>/client/nuovo-ordine</code>, <code>/client/profilo</code>. Tailwind con <code>preflight: false</code> garantisce che le due strategie convivano senza regressioni visuali.</p>
+
+<h2>6. Modello dati (Prisma schema reale)</h2>
+<p>Schema confermato leggendo <code>prisma/schema.prisma</code>. Database: <b>PostgreSQL</b> (Vercel Postgres, connessione pooled).</p>
+
+<table>
+  <thead><tr><th>Modello</th><th>Campi principali</th><th>Relazioni / Note</th></tr></thead>
+  <tbody>
+    <tr><td><b>User</b></td><td>id, email (unique), passwordHash, name, <b>firstName</b> <span class="pill pill-new">NEW</span>, <b>lastName</b> <span class="pill pill-new">NEW</span>, phone, role (ADMIN/CLIENT), status (PENDING/ACTIVE/SUSPENDED)</td><td>N:1 → Company<br>1:N → Order</td></tr>
+    <tr><td><b>Company</b></td><td>id, ragioneSociale, partitaIva (unique), codiceSdi, pec, indirizzo, citta, cap, provincia</td><td>1:N → User, DeliveryPoint, Order</td></tr>
+    <tr><td><b>DeliveryPoint</b></td><td>id, name, address, isPrimary, icon, companyId</td><td>N:1 → Company (cascade)<br>1:N → Order</td></tr>
+    <tr><td><b>Product</b></td><td>id, name (unique), icon, active</td><td>1:N → Order, DailyPrice</td></tr>
+    <tr><td><b>DailyPrice</b> <span class="pill pill-new">NEW</span></td><td>id, productId, <b>date (@db.Date)</b>, <b>price (Float, €/L)</b>, notes, createdAt, updatedAt — unique (productId, date)</td><td>N:1 → Product (cascade)<br><i>Snapshot quotidiano del listino</i></td></tr>
+    <tr><td><b>Order</b></td><td>id, code (es. ORD-0042), quantity (litri), <b>unitPrice</b> <span class="pill pill-new">NEW</span> (€/L snapshot), <b>totalAmount</b> <span class="pill pill-new">NEW</span> (€ snapshot), notes, status (WAITING/PROCESSING/DELIVERED/CANCELLED)</td><td>N:1 → User, Company, Product, DeliveryPoint</td></tr>
+  </tbody>
+</table>
+
+<div class="callout-new">
+<b>Snapshot prezzo sull'ordine.</b> Quando il cliente invia una richiesta, l'API <code>POST /api/orders</code> congela <code>unitPrice</code> e <code>totalAmount</code> leggendo il <code>DailyPrice</code> della data corrente (o l'ultimo disponibile). Questa scelta garantisce che, anche se domani il listino cambia, la richiesta del cliente mantenga il prezzo originario per audit e contabilità.
+</div>
+
+<h2>7. Funzionalità v2.0 — dettaglio</h2>
+
+<div class="changelog">
+<h4>Listino prezzi giornaliero</h4>
+<ul>
+  <li>Admin entra in <code>/admin/listino</code>, vede l'elenco dei prodotti attivi e inserisce €/L per ognuno</li>
+  <li>Selettore data (default: oggi) per inserire prezzi retroattivi o futuri</li>
+  <li>Storico 14 giorni visibile a colpo d'occhio</li>
+  <li>Cliente vede <code>/client/listino</code>: card per prodotto + tabella riepilogo con stime su 1.000 L e 5.000 L</li>
+  <li>Fallback automatico al listino più recente se quello di oggi manca</li>
+</ul>
+</div>
+
+<div class="changelog">
+<h4>Flusso "Invia richiesta"</h4>
+<ul>
+  <li>Il flusso "Nuovo Ordine" è stato ribattezzato "Invia richiesta" per allinearsi al modello B2B (cliente fa una <i>richiesta</i>, FA Petroli la <i>accetta</i>)</li>
+  <li>Il wizard mostra il prezzo del giorno su ogni prodotto e calcola in tempo reale <code>quantità × prezzo = totale stimato</code></li>
+  <li>Il cliente può <b>annullare la richiesta</b> dallo storico finché lo stato è WAITING o PROCESSING (API PATCH <code>/api/orders/[id]</code>)</li>
+  <li>Sidebar admin: badge con conteggio delle richieste in WAITING</li>
+  <li>Dashboard admin: card "Nuove richieste da gestire" con elenco e totali stimati</li>
+</ul>
+</div>
+
+<div class="changelog">
+<h4>Contatto multi-canale dall'admin</h4>
+<ul>
+  <li>Bottone "Contatta" sulle righe ordine con stato WAITING o PROCESSING</li>
+  <li>Modale con 3 modelli messaggio precompilati (richiesta in lavorazione, consegna oggi, richiesta info)</li>
+  <li>Testo modificabile prima dell'invio</li>
+  <li>3 canali: <b>WhatsApp</b> (deep link <code>wa.me</code> con messaggio), <b>Email</b> (<code>mailto:</code> con subject), <b>Telefono</b> (<code>tel:</code>)</li>
+  <li>Normalizzazione automatica del numero (es. <code>333 1234567</code> → <code>+393331234567</code>)</li>
+</ul>
+</div>
+
+<div class="changelog">
+<h4>Registrazione &amp; profilo cliente</h4>
+<ul>
+  <li>Form registrazione: nome e cognome <b>separati</b>, telefono <b>obbligatorio</b></li>
+  <li>Validazione server con zod, controllo unicità email e P.IVA</li>
+  <li>Profilo cliente "Profilo &amp; impostazioni" con tre sezioni: dati aziendali, anagrafica referente, sicurezza account</li>
+  <li>Cambio password self-service con conferma password attuale</li>
+  <li>Fallback intelligente: per gli utenti pre-esistenti il campo <code>name</code> viene splittato automaticamente in firstName/lastName alla visualizzazione</li>
+</ul>
+</div>
+
+<div class="changelog">
+<h4>Performance &amp; UX</h4>
+<ul>
+  <li>Rimosso il <code>setTimeout(600ms)</code> artificiale post-login: redirect immediato</li>
+  <li><code>loading.tsx</code> con skeleton animato per <code>/admin</code> e <code>/client</code></li>
+  <li>Rimosso <code>force-dynamic</code> ridondante da 4 pagine → Router Cache riabilitato (back/forward del browser più veloce)</li>
+  <li>Fix sidebar admin: la voce Dashboard non resta più evidenziata quando si naviga su sotto-pagine (introdotto flag <code>exact</code>)</li>
+</ul>
+</div>
+
+<div class="changelog">
+<h4>Identità visiva</h4>
+<ul>
+  <li>Logo ufficiale FA Petroli integrato in sidebar, login, registrazione e loading screen (<code>public/logo.jpg</code>)</li>
+  <li>Font display: <b>Barlow Condensed</b> per titoli e KPI; <b>Inter</b> per testo body</li>
+  <li>Sostituite tutte le emoji con icone <b>lucide-react</b> nelle pagine ridisegnate</li>
+  <li>Palette confermata: blu navy <code>#0F1E37</code> primario, arancio <code>#F07E10</code> accent</li>
+</ul>
+</div>
+
+<h2>8. Sicurezza &amp; networking</h2>
+<ul>
+  <li><b>HTTPS forzato</b> con HSTS preload abilitato</li>
+  <li><b>NextAuth v5 beta</b>: sessione JWT firmata con <code>NEXTAUTH_SECRET</code>, cookie httpOnly, protezione CSRF integrata</li>
+  <li><b>Separazione di ruolo</b> applicata sia in middleware sia nelle API admin (path namespace <code>/api/admin/*</code> + check di sessione)</li>
+  <li><b>Password</b>: hash con <code>bcryptjs</code> a 12 round</li>
+  <li><b>Validazione input</b>: tutti i payload API sono validati con <code>zod</code></li>
+  <li><b>Registrazione mediata</b>: <code>/api/register</code> crea l'account in stato <code>PENDING</code>; l'admin deve attivarlo prima del login</li>
+  <li><b>Authorization sugli ordini</b>: il cliente può modificare solo gli ordini della propria Company (check <code>companyId</code> server-side)</li>
+  <li><b>Annullamento idempotente</b>: stato CANCELLED già esistente o DELIVERED ritornano errore esplicito invece di sovrascrivere</li>
+</ul>
+
+<h2>9. Conclusioni</h2>
+<p><b>FA Petroli Portal v2.0</b> evolve da semplice gestore di ordini a piattaforma di relazione commerciale completa: il cliente consulta il listino del giorno, invia una richiesta con totale stimato, l'admin gestisce centralmente prezzi, anagrafica e comunicazioni multi-canale. L'app mantiene uno stack tecnico solido e moderno, è completamente type-safe lato server e ha ora un design system Tailwind/shadcn che apre la strada a future estensioni rapide.</p>
+
+<p><b>Punti di forza tecnici.</b> Architettura pulita con namespace di rotte per ruolo, middleware di auth centralizzato, ORM type-safe, snapshot prezzo per ogni ordine, deploy serverless con cache di build aggressiva, design system component-based. La scelta di rotte dinamiche per quasi tutta l'area autenticata garantisce dati sempre freschi su richieste, listino e contatori.</p>
+
+<p><b>Aree di possibile evoluzione (roadmap):</b></p>
+<ul>
+  <li>Completare il refactor visuale delle pagine ancora in CSS vanilla (storico cliente, admin ordini, listino admin, profilo, nuovo-ordine, prodotti, punti-consegna)</li>
+  <li>Aggiunta della region <code>fra1</code> (Francoforte) o <code>cdg1</code> (Parigi) per ridurre la latenza degli utenti italiani — attualmente tutto il traffico transita da Washington D.C. (iad1)</li>
+  <li>Notifiche real-time (WebSocket / Pusher) per evidenziare al cliente quando l'admin aggiorna lo stato della richiesta</li>
+  <li>Audit log delle modifiche di stato e dei contatti effettuati (campo <code>ContactLog</code> già modellabile come N:1 con Order)</li>
+  <li>Vercel Analytics + Speed Insights per monitoraggio continuo Core Web Vitals</li>
+  <li>Migrazione a gestione delle migrazioni Prisma (cartella <code>migrations/</code>) anziché <code>db push</code>, utile per cambiamenti di schema non-additivi</li>
+  <li>Upgrade NextAuth a v5 stabile quando rilasciato (attuale: beta.22)</li>
 </ul>
 
 <footer>
-Report generato da Claude Code · Fonte dati: Vercel CLI <code>vercel inspect --logs</code>, headers HTTP produzione, ispezione build output · 8 maggio 2026
+Report generato da Claude Code · Aggiornamento v2.0 con la nuova feature suite (listino, richieste, contatti multi-canale) e il design system shadcn · Fonte dati: repo <code>silverstroom/fapetroli</code>, schema Prisma reale, build output Vercel · 11 maggio 2026
 </footer>
 
 </body>
